@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #05060a;
+  --foreground: #f4f6fb;
+  --muted: #9aa3b8;
+  --neon-red: #ff2d6e;
+  --neon-pink: #ff5cc8;
+  --neon-blue: #4d8bff;
+  --neon-violet: #9a6bff;
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient aurora backdrop */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60rem 60rem at 12% -10%, rgba(255, 45, 110, 0.18), transparent 60%),
+    radial-gradient(50rem 50rem at 95% 8%, rgba(77, 139, 255, 0.16), transparent 55%),
+    radial-gradient(55rem 55rem at 60% 110%, rgba(154, 107, 255, 0.16), transparent 60%),
+    var(--background);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-glass;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl;
+  }
+
+  .glass-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15
+      bg-white/[0.06] px-6 py-3 font-medium text-white backdrop-blur-md
+      transition-all duration-200 hover:bg-white/[0.12] hover:border-white/25
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue
+      active:scale-[0.97] cursor-pointer;
+  }
+
+  .neon-button {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+      font-semibold text-white transition-all duration-200 active:scale-[0.97]
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 cursor-pointer;
+    background-image: linear-gradient(110deg, var(--neon-red), var(--neon-violet) 55%, var(--neon-blue));
+    background-size: 200% 100%;
+    box-shadow: 0 8px 30px -6px rgba(255, 45, 110, 0.5);
+  }
+
+  .neon-button:hover {
+    background-position: 100% 0;
+    box-shadow: 0 10px 40px -4px rgba(154, 107, 255, 0.6);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #fff 10%, var(--neon-pink) 45%, var(--neon-blue) 90%);
+  }
+
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, var(--neon-red), var(--neon-pink) 40%, var(--neon-blue));
+    background-size: 200% 100%;
+    animation: gradient-pan 8s ease infinite;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10
+      bg-white/[0.05] px-3 py-1 text-xs font-medium text-white/80;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+  .ring-divider {
+    background: conic-gradient(from 0deg, transparent, rgba(255, 45, 110, 0.6), transparent 30%, rgba(77, 139, 255, 0.6), transparent 60%, rgba(154, 107, 255, 0.6), transparent);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05060a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--neon-violet), var(--neon-blue));
+  border-radius: 99px;
+  border: 2px solid #05060a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
